@@ -5,7 +5,7 @@ import type { Role, User } from "../shared/workflow";
 export interface Env {
   DB: D1Database;
   FILES: R2Bucket;
-  /** One-time key required to create the first admin (set with `wrangler secret put SETUP_KEY`). */
+  /** Required to create the first admin. If unset, /api/setup is disabled (fails closed). Set with `wrangler secret put SETUP_KEY`. */
   SETUP_KEY?: string;
 }
 

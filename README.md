@@ -36,11 +36,13 @@ validation and the forms update.
 
 ```bash
 npm install
+cp .dev.vars.example .dev.vars
 npm run db:migrate:local
 npm run dev
 ```
 
-Open http://localhost:5173 and create the first admin.
+Open http://localhost:5173 and create the first admin with the setup key from `.dev.vars`.
+`/api/setup` fails closed: if `SETUP_KEY` isn't set, the first admin can't be created.
 
 ## Deploy
 

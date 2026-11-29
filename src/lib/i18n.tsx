@@ -27,6 +27,7 @@ const dict = {
   setupSub: { en: "This account manages users and departments. You only do this once.", ar: "يدير هذا الحساب المستخدمين والأقسام. تتم هذه الخطوة مرة واحدة فقط." },
   setupKey: { en: "Setup key", ar: "مفتاح الإعداد" },
   setupKeyHint: { en: "Provided with the deployment", ar: "يُسلَّم مع النشر" },
+  setupDisabled: { en: "Setup is disabled: no SETUP_KEY is configured on the server.", ar: "الإعداد معطّل: لم يتم ضبط مفتاح الإعداد على الخادم." },
   invalidSetupKey: { en: "Setup key is incorrect.", ar: "مفتاح الإعداد غير صحيح." },
   createAdmin: { en: "Create admin account", ar: "إنشاء حساب المسؤول" },
   passwordHint: { en: "At least 8 characters", ar: "٨ أحرف على الأقل" },

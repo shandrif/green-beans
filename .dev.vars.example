@@ -1,0 +1,3 @@
+# Copy to .dev.vars for local development (.dev.vars is git-ignored).
+# Without SETUP_KEY the first-admin setup endpoint is disabled.
+SETUP_KEY=local-dev-setup-key

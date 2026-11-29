@@ -46,6 +46,16 @@ app.onError((err, c) => {
 });
 
 const now = () => new Date().toISOString();
+
+/** Constant-time string comparison (hash both sides so lengths don't leak). */
+async function safeEqual(a: string, b: string): Promise<boolean> {
+  const enc = new TextEncoder();
+  const [x, y] = await Promise.all([crypto.subtle.digest("SHA-256", enc.encode(a)), crypto.subtle.digest("SHA-256", enc.encode(b))]);
+  const ua = new Uint8Array(x), ub = new Uint8Array(y);
+  let diff = 0;
+  for (let i = 0; i < ua.length; i++) diff |= ua[i] ^ ub[i];
+  return diff === 0;
+}
 const str = (v: unknown, max = 300) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
@@ -62,14 +72,17 @@ function logEvent(
 
 app.get("/setup", async (c) => {
   const r = await c.env.DB.prepare("SELECT COUNT(*) AS n FROM users").first<{ n: number }>();
-  return c.json({ needed: (r?.n ?? 0) === 0, keyRequired: !!c.env.SETUP_KEY });
+  return c.json({ needed: (r?.n ?? 0) === 0, keyRequired: true, configured: !!c.env.SETUP_KEY });
 });
 
 app.post("/setup", async (c) => {
   const r = await c.env.DB.prepare("SELECT COUNT(*) AS n FROM users").first<{ n: number }>();
   if ((r?.n ?? 0) > 0) return c.json({ error: "already_setup" }, 409);
   const body = await c.req.json().catch(() => ({}));
-  if (c.env.SETUP_KEY && body.setup_key !== c.env.SETUP_KEY) return c.json({ error: "invalid_setup_key" }, 403);
+  // Fail closed: without a configured SETUP_KEY nobody can create the first admin.
+  if (!c.env.SETUP_KEY) return c.json({ error: "setup_disabled" }, 403);
+  if (typeof body.setup_key !== "string" || !(await safeEqual(body.setup_key, c.env.SETUP_KEY)))
+    return c.json({ error: "invalid_setup_key" }, 403);
   const email = str(body.email).toLowerCase();
   const name = str(body.name);
   const password = typeof body.password === "string" ? body.password : "";

@@ -97,7 +97,8 @@ export function SetupPage() {
       await api("/setup", { method: "POST", json: { ...form, lang } });
       await refresh();
     } catch (err) {
-      toast.error((err as ApiError).code === "invalid_setup_key" ? t("invalidSetupKey") : t("somethingWrong"));
+      const code = (err as ApiError).code;
+      toast.error(code === "invalid_setup_key" ? t("invalidSetupKey") : code === "setup_disabled" ? t("setupDisabled") : t("somethingWrong"));
     } finally {
       setBusy(false);
     }
