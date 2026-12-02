@@ -425,26 +425,32 @@ app.post("/samples", async (c) => {
     }
   }
 
-  const res = await c.env.DB.prepare(
-    "INSERT INTO samples (sample_code, supplier_id, parent_sample_id, origin, variety, created_by) VALUES (?, ?, ?, ?, ?, ?)",
-  )
-    .bind(code, supplierId, parentId, (data.origin as string) ?? null, (data.variety as string) ?? null, user.id)
-    .run();
-  const id = res.meta.last_row_id as number;
-  await c.env.DB.batch([
-    c.env.DB.prepare("INSERT INTO stage_records (sample_id, stage, data, updated_by) VALUES (?, 'registration', ?, ?)").bind(
-      id,
-      JSON.stringify(data),
-      user.id,
-    ),
-    await logEvent(c.env.DB, {
-      sampleId: id,
-      userId: user.id,
-      type: parentId ? "resubmitted" : "created",
-      stage: "registration",
-      message: parentId ? `parent:${parentId}` : null,
-    }),
-  ]);
+  // Sample row, registration record and audit event go in one D1 batch (a single
+  // transaction), so a failure can't leave a sample without its registration record.
+  // The follow-up rows look the new sample up by its UNIQUE sample_code.
+  const sampleIdByCode = "(SELECT id FROM samples WHERE sample_code = ?)";
+  let results: D1Result<{ id: number }>[];
+  try {
+    results = await c.env.DB.batch<{ id: number }>([
+      c.env.DB.prepare(
+        "INSERT INTO samples (sample_code, supplier_id, parent_sample_id, origin, variety, created_by) VALUES (?, ?, ?, ?, ?, ?) RETURNING id",
+      ).bind(code, supplierId, parentId, (data.origin as string) ?? null, (data.variety as string) ?? null, user.id),
+      c.env.DB.prepare(
+        `INSERT INTO stage_records (sample_id, stage, data, updated_by) VALUES (${sampleIdByCode}, 'registration', ?, ?)`,
+      ).bind(code, JSON.stringify(data), user.id),
+      c.env.DB.prepare(
+        `INSERT INTO events (sample_id, user_id, type, stage, message) VALUES (${sampleIdByCode}, ?, ?, 'registration', ?)`,
+      ).bind(code, user.id, parentId ? "resubmitted" : "created", parentId ? `parent:${parentId}` : null),
+    ]);
+  } catch (err) {
+    // A concurrent create can pass the pre-check above and then lose the race on
+    // samples.sample_code UNIQUE; answer with the same 409 as the pre-check.
+    if (/UNIQUE constraint failed: samples\.sample_code/i.test(String((err as Error)?.message ?? err))) {
+      return c.json({ error: "duplicate_code" }, 409);
+    }
+    throw err;
+  }
+  const id = results[0].results[0].id;
   return c.json({ id });
 });
 
