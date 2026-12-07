@@ -39,7 +39,7 @@ export function Layout() {
         <div className="flex items-center gap-3 px-5 pb-6 pt-6">
           <Logo size={38} />
           <div className="leading-tight">
-            <p className="font-bold text-ink">{t("appName")}</p>
+            <p className="font-semibold text-ink">{t("appName")}</p>
             <p className="text-xs text-muted">{t("appTagline")}</p>
           </div>
         </div>
@@ -98,7 +98,7 @@ export function Layout() {
       <header className="sticky top-0 z-30 flex items-center justify-between border-b border-line/70 bg-sand/90 px-4 py-3 backdrop-blur md:hidden">
         <div className="flex items-center gap-2.5">
           <Logo size={32} />
-          <span className="font-bold">{t("appName")}</span>
+          <span className="font-semibold">{t("appName")}</span>
         </div>
         <div className="flex items-center gap-1">
           <button

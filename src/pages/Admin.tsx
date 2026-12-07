@@ -60,7 +60,7 @@ function UsagePanel() {
             ].map(([k, v]) => (
               <div key={k} className="rounded-xl bg-sand/60 px-4 py-3">
                 <p className="text-xs text-muted">{k}</p>
-                <p className="text-xl font-bold tabular">{v}</p>
+                <p className="text-xl font-medium tabular">{v}</p>
               </div>
             ))}
           </div>

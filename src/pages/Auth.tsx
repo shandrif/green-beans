@@ -12,15 +12,14 @@ function AuthShell({ title, sub, children }: { title: string; sub: string; child
       {/* Brand panel */}
       <div className="relative hidden flex-col justify-between overflow-hidden bg-ink p-12 text-sand lg:flex">
         <div className="pointer-events-none absolute -bottom-32 -end-24 size-[420px] rounded-full bg-teal/90" aria-hidden />
-        <div className="pointer-events-none absolute -bottom-10 end-56 size-40 rounded-full bg-teal/40" aria-hidden />
         <div className="pointer-events-none absolute top-40 end-16 size-16 rounded-full border-2 border-tan" aria-hidden />
         <div className="relative flex items-center gap-3">
           <Logo size={44} className="ring-1 ring-sand/20 rounded-2xl" />
-          <span className="text-lg font-bold">{t("appName")}</span>
+          <span className="text-lg font-semibold">{t("appName")}</span>
         </div>
         <div className="relative max-w-md">
           <span className="mb-5 block h-1.5 w-14 rounded-full bg-tan" />
-          <p className="text-4xl font-bold leading-tight">{t("appTagline")}</p>
+          <p className="text-4xl font-medium leading-tight">{t("appTagline")}</p>
           <p className="mt-4 text-sand/70">{t("signInSub")}</p>
         </div>
         <p className="relative text-sm text-sand/50">Half Million Coffee</p>
@@ -35,7 +34,7 @@ function AuthShell({ title, sub, children }: { title: string; sub: string; child
           </button>
         </div>
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10 animate-fade-up">
-          <h1 className="text-[28px] font-bold tracking-tight">{title}</h1>
+          <h1 className="text-[28px] font-medium leading-tight">{title}</h1>
           <p className="mt-2 text-sm text-muted">{sub}</p>
           <div className="mt-8">{children}</div>
         </div>

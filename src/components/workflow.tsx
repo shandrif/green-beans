@@ -21,9 +21,17 @@ export const DEPT_TONE = {
   warehouse: "neutral",
 } as const;
 
+const DEPT_DOT = { procurement: "bg-tan", roasting: "bg-ink", npd: "bg-deep", warehouse: "bg-muted" } as const;
+
+/** Quiet department tag: a small colour dot and the name in muted text. */
 export function DeptBadge({ dept }: { dept: keyof typeof DEPT_TONE }) {
   const { l } = useI18n();
-  return <Badge tone={DEPT_TONE[dept]}>{l(ROLE_LABELS[dept])}</Badge>;
+  return (
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs text-muted">
+      <span className={cx("size-1.5 rounded-full", DEPT_DOT[dept])} aria-hidden />
+      {l(ROLE_LABELS[dept])}
+    </span>
+  );
 }
 
 export function StatusBadge({ s }: { s: Pick<SampleSummary, "status" | "stage" | "stage_entered_at" | "rejected_stage"> }) {
@@ -60,7 +68,7 @@ export function StageDots({ s, className }: { s: Pick<SampleSummary, "status" | 
             key={st.key}
             title={l(st.short)}
             className={cx(
-              "h-1.5 rounded-full transition-all duration-300 ease-out",
+              "h-1.5 rounded-full transition-colors duration-300 ease-out",
               cur ? "w-5" : "w-2.5",
               done && "bg-deep",
               cur && (s.status === "rejected" ? "bg-danger" : "bg-tan"),
@@ -104,7 +112,7 @@ export function SampleList({ samples, showStage = true }: { samples: SampleSumma
       <div className="hidden md:block">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-line text-start text-xs uppercase tracking-wide text-muted">
+            <tr className="border-b border-line text-start text-xs text-muted">
               <th className="px-5 py-3 text-start font-medium">{t("sampleId")}</th>
               <th className="px-3 py-3 text-start font-medium">{t("supplier")}</th>
               <th className="px-3 py-3 text-start font-medium">{t("origin")}</th>

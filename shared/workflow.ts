@@ -107,7 +107,7 @@ export const STAGES: StageDef[] = [
         label: { en: "Sample weight", ar: "وزن العينة" },
         unit: "g",
         min: 300,
-        hint: { en: "Min. 300 g (300–500 g)", ar: "٣٠٠ غ كحد أدنى (٣٠٠–٥٠٠ غ)" },
+        hint: { en: "Min. 300 g (300–500 g)", ar: "300 غ كحد أدنى (300–500 غ)" },
       },
       { key: "available_qty_kg", type: "number", label: { en: "Available quantity", ar: "الكمية المتاحة" }, unit: "kg", min: 0 },
       { key: "indicative_price", type: "number", label: { en: "Indicative price / kg", ar: "السعر المبدئي / كغ" }, min: 0, step: 0.01 },
@@ -124,7 +124,7 @@ export const STAGES: StageDef[] = [
     short: { en: "Roasting", ar: "التحميص" },
     description: {
       en: "Roast and evaluate the sample, including cupping (about 5–7 days), then approve or reject it.",
-      ar: "حمّص العينة وقيّمها مع التذوق (حوالي ٥–٧ أيام)، ثم اعتمدها أو ارفضها.",
+      ar: "حمّص العينة وقيّمها مع التذوق (حوالي 5–7 أيام)، ثم اعتمدها أو ارفضها.",
     },
     kind: "decision",
     actionLabel: { en: "Record decision", ar: "تسجيل القرار" },

@@ -124,11 +124,11 @@ export function SuppliersPage() {
                 <p className="mt-0.5 text-sm text-muted">{[s.country, s.contact_name].filter(Boolean).join(" · ") || "—"}</p>
                 <div className="mt-auto flex gap-6 pt-4 text-sm">
                   <span>
-                    <span className="block text-xl font-bold tabular">{s.sample_count ?? 0}</span>
+                    <span className="block text-xl font-medium tabular">{s.sample_count ?? 0}</span>
                     <span className="text-xs text-muted">{t("sampleCount")}</span>
                   </span>
                   <span>
-                    <span className="block text-xl font-bold text-deep tabular">{s.approved_count ?? 0}</span>
+                    <span className="block text-xl font-medium text-deep tabular">{s.approved_count ?? 0}</span>
                     <span className="text-xs text-muted">{t("toPo")}</span>
                   </span>
                 </div>

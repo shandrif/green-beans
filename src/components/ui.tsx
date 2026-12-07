@@ -149,7 +149,7 @@ export function CardHeader({ title, sub, action }: { title: ReactNode; sub?: Rea
   return (
     <div className="flex items-start justify-between gap-3 px-5 pt-5">
       <div className="min-w-0">
-        <h2 className="text-[15px] font-semibold text-ink">{title}</h2>
+        <h2 className="text-[15px] font-medium text-ink">{title}</h2>
         {sub && <p className="mt-0.5 text-[13px] text-muted">{sub}</p>}
       </div>
       {action}
@@ -161,7 +161,7 @@ export function PageHeader({ title, sub, actions }: { title: ReactNode; sub?: Re
   return (
     <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
-        <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-[28px]">{title}</h1>
+        <h1 className="text-[28px] font-medium leading-tight text-ink">{title}</h1>
         {sub && <p className="mt-1 text-sm text-muted">{sub}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}

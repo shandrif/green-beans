@@ -20,7 +20,8 @@ import { useUser } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import { fmtBytes, fmtDate, fmtDateTime } from "../lib/format";
 import { Badge, Button, Card, EmptyState, ErrorState, Field, Input, Sheet, Skeleton, cx } from "../components/ui";
-import { DeptBadge, StatusBadge } from "../components/workflow";
+import { DeptBadge, StageDots, StatusBadge } from "../components/workflow";
+import { CuppingCard } from "../components/CuppingCard";
 import { StageForm, StageSummary } from "../components/StageForm";
 import { EventLine } from "../components/EventLine";
 import { NewSampleSheet } from "../components/NewSampleSheet";
@@ -73,7 +74,7 @@ function Files({ sampleId, stage, files, canUpload, onChange }: { sampleId: numb
   return (
     <div className="mt-5 border-t border-dashed border-line pt-4">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-xs font-medium uppercase tracking-wide text-muted">{t("attachments")}</p>
+        <p className="text-xs font-medium text-muted">{t("attachments")}</p>
         {canUpload && (
           <>
             <input ref={input} type="file" multiple className="hidden" onChange={upload} accept="image/*,application/pdf,.xlsx,.xls,.csv,.doc,.docx" />
@@ -346,10 +347,11 @@ export function SampleDetailPage() {
 
       <header className="mb-6">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-[28px] font-bold tracking-tight" dir="ltr">
+          <h1 className="text-[28px] font-medium leading-tight" dir="ltr">
             {s.sample_code}
           </h1>
           <StatusBadge s={s} />
+          <StageDots s={s} />
         </div>
         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
           <Link to={`/suppliers/${s.supplier_id}`} className="inline-flex items-center gap-1.5 font-medium text-ink-2 hover:text-ink">
@@ -432,10 +434,11 @@ export function SampleDetailPage() {
           {user.role === "admin" && <DeleteSample id={s.id} code={s.sample_code} />}
         </section>
 
-        <aside>
-          <Card className="xl:sticky xl:top-8">
+        <aside className="xl:sticky xl:top-8 xl:self-start">
+          <CuppingCard roasting={data.stages.roasting?.data} npd={data.stages.npd?.data} />
+          <Card>
             <div className="px-5 pt-5">
-              <h2 className="text-[15px] font-semibold">{t("activity")}</h2>
+              <h2 className="text-[15px] font-medium">{t("activity")}</h2>
             </div>
             <ul className="flex max-h-[70vh] flex-col gap-4 overflow-y-auto p-5">
               {data.events
