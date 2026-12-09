@@ -29,7 +29,7 @@ export function BoardPage() {
                   <span className="grid h-6 min-w-6 place-items-center rounded-full bg-paper px-1.5 text-xs font-semibold tabular">{items.length}</span>
                 </header>
                 <div className="px-2 pb-2">
-                  <DeptBadge dept={s.owner} />
+                  <DeptBadge dept={s.owner} label={s.ownerLabel} />
                 </div>
                 <div className="flex flex-col gap-2">
                   {!data && <Skeleton className="h-20 rounded-xl" />}

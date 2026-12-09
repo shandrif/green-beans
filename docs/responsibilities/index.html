@@ -26,16 +26,16 @@
   h2 { font-size: 13pt; font-weight: 800; letter-spacing: -.01em; margin: 5mm 0 2.6mm; display: flex; align-items: center; gap: 2.5mm; }
   h2 .n { display: inline-grid; place-items: center; width: 7mm; height: 7mm; border-radius: 50%; background: var(--tan); font-size: 9.5pt; }
   /* department cards */
-  .depts { display: grid; grid-template-columns: 1fr 1fr; gap: 3.2mm; }
-  .card { background: var(--paper); border: .6pt solid var(--line); border-radius: 3.5mm; padding: 3.6mm 4mm; break-inside: avoid; }
+  .depts { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm; }
+  .card { background: var(--paper); border: .6pt solid var(--line); border-radius: 3.5mm; padding: 3mm 3.6mm; break-inside: avoid; }
   .card .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2mm; }
   .card h3 { font-size: 11pt; font-weight: 800; }
   .chip { display: inline-block; padding: .6mm 2.6mm; border-radius: 10mm; font-size: 7.4pt; font-weight: 700; }
   .procurement { background: var(--tansoft); color: var(--tantext); } .roasting { background: var(--ink); color: var(--sand); } .npd { background: var(--tealsoft); color: var(--deep); } .warehouse { background: var(--sand2); color: var(--ink2); } .oracle { background: var(--deep); color: #fff; }
-  .lbl { font-size: 7pt; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: var(--muted); margin: 2mm 0 .8mm; }
-  ol, ul { padding-left: 4.2mm; } li { margin: .5mm 0; }
+  .lbl { font-size: 7pt; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: var(--muted); margin: 1.6mm 0 .6mm; }
+  ol, ul { padding-left: 4.2mm; } li { margin: .3mm 0; }
   .rec { font-size: 8.4pt; color: var(--ink2); }
-  .out { margin-top: 2mm; padding: 2mm 2.6mm; border-radius: 2.4mm; background: var(--sand); font-size: 8.6pt; }
+  .out { margin-top: 1.6mm; padding: 2mm 2.6mm; border-radius: 2.4mm; background: var(--sand); font-size: 8.6pt; }
   .out b { color: var(--deep); }
   /* flow table */
   table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--paper); border: .6pt solid var(--line); border-radius: 3.5mm; overflow: hidden; }
@@ -76,7 +76,7 @@
         <h1>Department responsibilities<br/>&amp; process handover</h1>
       </div>
     </div>
-    <p>How every green bean sample moves from Procurement to the Purchase Order, who owns each step, and what each team records in the Green Beans app.</p>
+    <p>How every green bean sample moves from Sourcing to the Purchase Order, who owns each step, and what each team records in the Green Beans app.</p>
   </div>
   <div class="marker"></div>
   <div class="meta"><span>Half Million Coffee · Internal process document</span><span>App: beans.hmreport.com</span></div>
@@ -84,39 +84,39 @@
   <h2><span class="n">1</span>Department responsibilities</h2>
   <div class="depts">
     <div class="card">
-      <div class="top"><h3>Procurement</h3><span class="chip procurement">Steps 1, 5, 6, 8</span></div>
+      <div class="top"><h3>Sourcing &amp; Procurement</h3><span class="chip procurement">Steps 1, 5, 6, 8</span></div>
       <ol>
         <li>Receives or sources the green bean sample from the supplier: <b>minimum 300 g (300–500 g)</b>.</li>
-        <li>Registers the sample using its <b>existing sample ID</b> and sends it to Roasting.</li>
-        <li>After <b>Roasting and NPD approvals</b>, negotiates and confirms the supplier.</li>
+        <li><b>Sourcing (step 1):</b> registers each sample with its <b>existing sample ID</b> (a whole supplier delivery can be entered at once) and sends it to Roasting.</li>
+        <li>After <b>Roasting and Committee approvals</b>, negotiates and confirms the supplier.</li>
         <li>Asks Warehouse to create the PR.</li>
         <li>Creates the PO <b>in Oracle</b> using the confirmed terms and the PR, then records it in the app.</li>
       </ol>
       <div class="lbl">Records in the app</div>
-      <p class="rec">Supplier, origin, variety, process, grade, lot, <b>sample weight (min. 300 g)</b>, indicative price · agreed price, quantity, Incoterms, payment terms, delivery window · PR request · PO number, date and value.</p>
+      <p class="rec">Supplier, origin, region / farm, lot name, process (incl. infused / anaerobic), grade, received date, <b>sample weight (min. 300 g)</b>, optional variety and indicative price · agreed price, quantity, Incoterms, payment terms, delivery window · PR request · PO number, date and value.</p>
       <div class="out"><b>Handover:</b> sample to Roasting · PR request to Warehouse · PO recorded and handed over to Oracle.</div>
     </div>
     <div class="card">
       <div class="top"><h3>Roasting</h3><span class="chip roasting">Steps 2–3</span></div>
       <ol>
-        <li>Receives the sample from Procurement (it appears in the Roasting queue).</li>
+        <li>Receives the sample from Sourcing (it appears in the Roasting queue).</li>
         <li>Roasts and evaluates it, including cupping, over about <b>5–7 days</b>.</li>
         <li>Checks the bean meets the company's quality requirements.</li>
         <li>Records the evaluation and <b>approves or rejects</b> the sample.</li>
       </ol>
       <div class="lbl">Records in the app</div>
       <p class="rec">Received and roast dates, roast profile, Agtron, moisture %, water activity, density, screen size, primary and secondary defects, <b>cupping score</b>, flavour and evaluation notes.</p>
-      <div class="out"><b>Handover:</b> approved → moves to NPD automatically · rejected → closed with a <b>required reason</b> visible to Procurement.</div>
+      <div class="out"><b>Handover:</b> approved → moves to the Committee automatically · rejected → closed with a <b>required reason</b> visible to Procurement.</div>
     </div>
     <div class="card">
-      <div class="top"><h3>NPD <span style="font-weight:500;color:var(--muted);font-size:9pt">· New Product Development</span></h3><span class="chip npd">Step 4</span></div>
+      <div class="top"><h3>Committee <span style="font-weight:500;color:var(--muted);font-size:9pt">· evaluation &amp; scoring</span></h3><span class="chip npd">Step 4</span></div>
       <ol>
         <li>Receives only samples <b>approved by Roasting</b>.</li>
-        <li>Checks the bean fits a product or blend; <b>cupping is optional</b>.</li>
-        <li>Records its decision and comments.</li>
+        <li>Cups and <b>scores</b> the sample (0–100) and decides what it is approved for (e.g. espresso, filter, B2C).</li>
+        <li><b>Approves or rejects</b> the sample and records its notes.</li>
       </ol>
       <div class="lbl">Records in the app</div>
-      <p class="rec">Target product or blend, intended use, product fit, cupping done (yes / no), cupping date and score, sensory notes, comments.</p>
+      <p class="rec">Evaluation date, <b>committee score</b>, approved for (single origin, blend, espresso, filter, B2C, cold brew), committee members, target product, sensory notes, comments.</p>
       <div class="out"><b>Handover:</b> approved → Procurement starts negotiation · rejected → closed with a <b>required reason</b>.</div>
     </div>
     <div class="card">
@@ -141,10 +141,10 @@
   <table>
     <thead><tr><th>Step</th><th>Owner</th><th>Action / next handover</th><th>In the app</th></tr></thead>
     <tbody>
-      <tr><td class="step">1</td><td class="owner"><span class="chip procurement">Procurement</span></td><td>Register the sample (min. 300 g) and supplier details; submit to Roasting.</td><td class="app">Stage 1 · Registration</td></tr>
+      <tr><td class="step">1</td><td class="owner"><span class="chip procurement">Sourcing</span></td><td>Register the sample (min. 300 g) and supplier details; submit to Roasting.</td><td class="app">Stage 1 · Registration</td></tr>
       <tr><td class="step">2</td><td class="owner"><span class="chip roasting">Roasting</span></td><td>Roast and evaluate the sample, incl. cupping (5–7 days).</td><td class="app">Stage 2 · Roasting</td></tr>
-      <tr><td class="step">3</td><td class="owner"><span class="chip roasting">Roasting</span><span class="arrow">→</span><span class="chip npd">NPD</span></td><td>Approved → NPD. Rejected → closed with reason for Procurement.</td><td class="app">Automatic on decision</td></tr>
-      <tr><td class="step">4</td><td class="owner"><span class="chip npd">NPD</span></td><td>Review the sample (optional cupping); approve or reject.</td><td class="app">Stage 3 · NPD review</td></tr>
+      <tr><td class="step">3</td><td class="owner"><span class="chip roasting">Roasting</span><span class="arrow">→</span><span class="chip npd">Committee</span></td><td>Approved → Committee. Rejected → closed with reason for Procurement.</td><td class="app">Automatic on decision</td></tr>
+      <tr><td class="step">4</td><td class="owner"><span class="chip npd">Committee</span></td><td>Committee cups and scores the sample; approve or reject.</td><td class="app">Stage 3 · Committee evaluation</td></tr>
       <tr><td class="step">5</td><td class="owner"><span class="chip procurement">Procurement</span></td><td>After both approvals, negotiate and confirm the supplier.</td><td class="app">Stage 4 · Negotiation</td></tr>
       <tr><td class="step">6</td><td class="owner"><span class="chip procurement">Procurement</span><span class="arrow">→</span><span class="chip warehouse">Warehouse</span></td><td>Ask Warehouse to create the Purchase Requisition (PR).</td><td class="app">Stage 5 · PR request</td></tr>
       <tr><td class="step">7</td><td class="owner"><span class="chip warehouse">Warehouse</span></td><td>Create the PR in Oracle; record PR details for Procurement.</td><td class="app">Stage 6 · PR</td></tr>
@@ -155,8 +155,8 @@
 
   <h2><span class="n">3</span>Key handover rules</h2>
   <div class="rules">
-    <div class="rule"><b>Roasting approval before NPD</b>Only samples approved by Roasting reach NPD.</div>
-    <div class="rule"><b>NPD approval before negotiation</b>Procurement negotiates only after both Roasting and NPD approve.</div>
+    <div class="rule"><b>Roasting approval before the Committee</b>Only samples approved by Roasting reach the Committee.</div>
+    <div class="rule"><b>Committee approval before negotiation</b>Procurement negotiates only after both Roasting and the Committee approve.</div>
     <div class="rule"><b>Supplier confirmation before the PR</b>Warehouse is asked for a PR only after the supplier is confirmed.</div>
     <div class="rule"><b>Each team fills only its own steps</b>Stages open in order; other teams can view but not edit them.</div>
     <div class="rule teal"><b>PR and PO are created in Oracle</b>Warehouse owns the PR, Procurement owns the PO. The app records their references; there is no automatic Oracle link.</div>
@@ -175,7 +175,7 @@
       <tbody>
         <tr><td>1 · Registration</td><td class="d">2 days</td></tr>
         <tr><td>2 · Roasting evaluation</td><td class="d">7 days</td></tr>
-        <tr><td>3 · NPD review</td><td class="d">3 days</td></tr>
+        <tr><td>3 · Committee evaluation</td><td class="d">3 days</td></tr>
         <tr><td>4 · Negotiation &amp; confirmation</td><td class="d">7 days</td></tr>
         <tr><td>5 · PR request</td><td class="d">2 days</td></tr>
         <tr><td>6 · PR (Warehouse)</td><td class="d">3 days</td></tr>
@@ -187,7 +187,7 @@
       <tbody>
         <tr><td><span class="chip procurement">Procurement</span></td><td>Stages 1, 4, 5, 7 · suppliers · resubmissions</td></tr>
         <tr><td><span class="chip roasting">Roasting</span></td><td>Stage 2</td></tr>
-        <tr><td><span class="chip npd">NPD</span></td><td>Stage 3</td></tr>
+        <tr><td><span class="chip npd">Committee</span></td><td>Stage 3</td></tr>
         <tr><td><span class="chip warehouse">Warehouse</span></td><td>Stage 6</td></tr>
         <tr><td><span class="chip oracle" style="background:var(--ink)">Admin</span></td><td>Any stage · users · audit log · usage</td></tr>
         <tr><td><span class="chip" style="background:var(--sand2);color:var(--muted)">Viewer</span></td><td>Read-only: dashboard, samples, reports</td></tr>

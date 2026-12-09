@@ -80,7 +80,7 @@ function Route({ data }: { data: DashboardData | null }) {
                       <span className="text-muted tabular">{s.step}</span> {l(s.short)}
                     </span>
                     <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 md:justify-center">
-                      <DeptBadge dept={s.owner} />
+                      <DeptBadge dept={s.owner} label={s.ownerLabel} />
                       {od > 0 && <span className="text-xs font-medium text-danger tabular">{od} {t("overdue").toLowerCase()}</span>}
                     </span>
                   </span>

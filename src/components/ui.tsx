@@ -236,6 +236,7 @@ export function Sheet({
   description,
   children,
   footer,
+  wide,
 }: {
   open: boolean;
   onOpenChange: (o: boolean) => void;
@@ -243,6 +244,7 @@ export function Sheet({
   description?: string;
   children: ReactNode;
   footer?: ReactNode;
+  wide?: boolean;
 }) {
   const desktop = useMediaQuery("(min-width: 768px)");
   const { dir, t } = useI18n();
@@ -256,7 +258,7 @@ export function Sheet({
           className={cx(
             "fixed z-50 flex flex-col bg-paper outline-none",
             desktop
-              ? cx("inset-y-2 w-[min(520px,calc(100vw-1rem))] rounded-2xl shadow-pop", direction === "right" ? "right-2" : "left-2")
+              ? cx("inset-y-2 rounded-2xl shadow-pop", wide ? "w-[min(1120px,calc(100vw-1rem))]" : "w-[min(520px,calc(100vw-1rem))]", direction === "right" ? "right-2" : "left-2")
               : "inset-x-0 bottom-0 max-h-[92dvh] rounded-t-3xl",
           )}
         >

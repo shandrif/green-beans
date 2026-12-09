@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
-import { Coffee, FileSpreadsheet, Plus, Search } from "lucide-react";
+import { Coffee, FileSpreadsheet, Layers, Plus, Search } from "lucide-react";
 import { toast } from "sonner";
 import { STAGES, STAGE_MAP, STATUS_LABELS, canCreateSamples, type SampleSummary, type StageKey, type Supplier } from "../../shared/workflow";
 import { api, useApi } from "../lib/api";
@@ -10,6 +10,7 @@ import { useI18n } from "../lib/i18n";
 import { Button, Card, EmptyState, ErrorState, Input, PageHeader, Segmented, Select, Skeleton } from "../components/ui";
 import { SampleList } from "../components/workflow";
 import { NewSampleSheet } from "../components/NewSampleSheet";
+import { BatchSampleSheet } from "../components/BatchSampleSheet";
 
 type StatusFilter = "" | "active" | "completed" | "rejected";
 
@@ -18,6 +19,7 @@ export function SamplesPage() {
   const { t, l, lang } = useI18n();
   const [params, setParams] = useSearchParams();
   const [open, setOpen] = useState(false);
+  const [batch, setBatch] = useState(false);
   const status = (params.get("status") ?? "") as StatusFilter;
   const stage = params.get("stage") ?? "";
   const supplier = params.get("supplier") ?? "";
@@ -86,9 +88,14 @@ export function SamplesPage() {
               {t("exportReport")}
             </Button>
             {canCreateSamples(user.role) && (
-              <Button icon={<Plus className="size-4" />} onClick={() => setOpen(true)}>
-                {t("newSample")}
-              </Button>
+              <>
+                <Button variant="secondary" icon={<Layers className="size-4" />} onClick={() => setBatch(true)}>
+                  {t("registerDelivery")}
+                </Button>
+                <Button icon={<Plus className="size-4" />} onClick={() => setOpen(true)}>
+                  {t("newSample")}
+                </Button>
+              </>
             )}
           </>
         }
@@ -155,6 +162,7 @@ export function SamplesPage() {
         )}
       </Card>
       <NewSampleSheet open={open} onOpenChange={setOpen} />
+      <BatchSampleSheet open={batch} onOpenChange={setBatch} onDone={reload} />
     </div>
   );
 }

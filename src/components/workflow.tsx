@@ -8,8 +8,7 @@ import {
   daysBetween,
   isOverdue,
   type SampleSummary,
-  type StageKey,
-} from "../../shared/workflow";
+  type StageKey, stageOwnerLabel, type L10n } from "../../shared/workflow";
 import { useI18n } from "../lib/i18n";
 import { fmtDate, relTime } from "../lib/format";
 import { Badge, cx } from "./ui";
@@ -24,12 +23,12 @@ export const DEPT_TONE = {
 const DEPT_DOT = { procurement: "bg-tan", roasting: "bg-ink", npd: "bg-deep", warehouse: "bg-muted" } as const;
 
 /** Quiet department tag: a small colour dot and the name in muted text. */
-export function DeptBadge({ dept }: { dept: keyof typeof DEPT_TONE }) {
+export function DeptBadge({ dept, label }: { dept: keyof typeof DEPT_TONE; label?: L10n }) {
   const { l } = useI18n();
   return (
     <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs text-muted">
       <span className={cx("size-1.5 rounded-full", DEPT_DOT[dept])} aria-hidden />
-      {l(ROLE_LABELS[dept])}
+      {l(label ?? ROLE_LABELS[dept])}
     </span>
   );
 }
@@ -142,7 +141,7 @@ export function SampleList({ samples, showStage = true }: { samples: SampleSumma
                     ) : (
                       <span className="inline-flex flex-col gap-1">
                         <StageLabel stage={s.status === "rejected" && s.rejected_stage ? s.rejected_stage : s.stage} />
-                        {s.status === "active" && <span className="text-xs text-muted">{t("waitingOn")} {l(ROLE_LABELS[STAGE_MAP[s.stage].owner])}</span>}
+                        {s.status === "active" && <span className="text-xs text-muted">{t("waitingOn")} {l(stageOwnerLabel(STAGE_MAP[s.stage]))}</span>}
                       </span>
                     )}
                   </td>

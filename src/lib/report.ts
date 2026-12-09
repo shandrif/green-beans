@@ -2,11 +2,11 @@
 // exceljs is loaded on demand so it never weighs down normal page loads.
 import type ExcelJSType from "exceljs";
 import {
-  ROLE_LABELS,
   STAGES,
   STAGE_MAP,
   STATUS_LABELS,
   daysBetween,
+  stageOwnerLabel,
   isOverdue,
   type L10n,
   type Lang,
@@ -221,7 +221,7 @@ export async function buildReport(opts: { data: ExportPayload; lang: Lang; t: T;
     const n = active.filter((x) => x.stage === s.key).length;
     const od = active.filter((x) => x.stage === s.key && isOverdue(x, now)).length;
     const [df, dc] = DEPT_FILL[s.owner];
-    tableRow([s.step, l(s.title), l(ROLE_LABELS[s.owner]), n, bar(n, maxStage), od || "—"], [1, 3, 2, 1, 4, 1], "body", i % 2 === 1, {
+    tableRow([s.step, l(s.title), l(stageOwnerLabel(s)), n, bar(n, maxStage), od || "—"], [1, 3, 2, 1, 4, 1], "body", i % 2 === 1, {
       align: ["center", "left", "left", "center", "left", "center"],
       colors: [C.muted, null, dc, null, C.tan, od ? C.danger : C.muted],
       fills: [null, null, df, null, null, null],
@@ -257,7 +257,7 @@ export async function buildReport(opts: { data: ExportPayload; lang: Lang; t: T;
     tableRow([t("sampleId"), t("supplier"), t("stage"), t("waitingOn"), t("inStage"), t("expectedDays")], [2, 3, 2, 2, 2, 1], "head", false, { align: ["left", "left", "left", "left", "center", "center"] });
     overdue.forEach((s, i) => {
       const def = STAGE_MAP[s.stage];
-      tableRow([s.sample_code, s.supplier_name, l(def.short), l(ROLE_LABELS[def.owner]), `${Math.floor(daysBetween(s.stage_entered_at, now))} ${t("days")}`, def.slaDays], [2, 3, 2, 2, 2, 1], "body", i % 2 === 1, {
+      tableRow([s.sample_code, s.supplier_name, l(def.short), l(stageOwnerLabel(def)), `${Math.floor(daysBetween(s.stage_entered_at, now))} ${t("days")}`, def.slaDays], [2, 3, 2, 2, 2, 1], "body", i % 2 === 1, {
         align: ["left", "left", "left", "left", "center", "center"],
         colors: [null, null, null, null, C.danger, C.muted],
         bold: [true, false, false, false, true, false],

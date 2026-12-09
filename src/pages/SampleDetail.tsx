@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from "react-router";
 import { toast } from "sonner";
 import { ArrowLeft, Check, ChevronDown, FileText, Lock, Paperclip, RotateCcw, Trash2, X, Building2, Image as ImageIcon } from "lucide-react";
 import {
-  ROLE_LABELS,
+  stageOwnerLabel,
   STAGES,
   STAGE_MAP,
   canActOn,
@@ -232,7 +232,7 @@ function StageSection({
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <h3 className={cx("font-semibold", state === "upcoming" || state === "skipped" ? "text-muted" : "text-ink")}>{l(def.title)}</h3>
-              <DeptBadge dept={def.owner} />
+              <DeptBadge dept={def.owner} label={def.ownerLabel} />
               {state === "approved" && <Badge tone="teal">{t("approved")}</Badge>}
               {state === "rejected" && <Badge tone="danger">{t("rejected")}</Badge>}
             </div>
@@ -259,7 +259,7 @@ function StageSection({
               <>
                 <div className="flex items-center gap-2 rounded-xl bg-sand/70 px-3 py-2.5 text-sm text-ink-2">
                   <Lock className="size-4 shrink-0 text-muted" />
-                  {t("notYourStage", { dept: l(ROLE_LABELS[def.owner]) })}
+                  {t("notYourStage", { dept: l(stageOwnerLabel(def)) })}
                 </div>
                 {rec && Object.keys(rec.data).length > 0 && (
                   <div className="mt-4">

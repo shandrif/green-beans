@@ -28,6 +28,7 @@ function withDefaults(stage: StageKey, v: Values, prev: Partial<Record<StageKey,
   const prq = prev.pr_request ?? {};
   if (stage === "registration") out.received_date = today();
   if (stage === "roasting") out.received_date = today();
+  if (stage === "npd") out.cupping_date = today();
   if (stage === "negotiation") {
     out.confirmed_date = today();
     if (reg.currency) out.currency = String(reg.currency);

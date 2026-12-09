@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Inbox, Plus } from "lucide-react";
+import { Inbox, Layers, Plus } from "lucide-react";
 import { ROLE_LABELS, canCreateSamples, type SampleSummary } from "../../shared/workflow";
 import { useApi } from "../lib/api";
 import { useUser } from "../lib/auth";
@@ -7,19 +7,28 @@ import { useI18n } from "../lib/i18n";
 import { Button, Card, EmptyState, ErrorState, PageHeader, Skeleton } from "../components/ui";
 import { SampleList } from "../components/workflow";
 import { NewSampleSheet } from "../components/NewSampleSheet";
+import { BatchSampleSheet } from "../components/BatchSampleSheet";
 
 export function QueuePage() {
   const user = useUser();
   const { t, l } = useI18n();
   const { data, error, reload } = useApi<{ samples: SampleSummary[] }>("/queue");
   const [open, setOpen] = useState(false);
+  const [batch, setBatch] = useState(false);
 
   return (
     <div className="animate-fade-up">
       <PageHeader
         title={t("myQueue")}
         sub={<>{l(ROLE_LABELS[user.role])} · {t("queueSub")}</>}
-        actions={canCreateSamples(user.role) && <Button icon={<Plus className="size-4" />} onClick={() => setOpen(true)}>{t("newSample")}</Button>}
+        actions={
+          canCreateSamples(user.role) && (
+            <>
+              <Button variant="secondary" icon={<Layers className="size-4" />} onClick={() => setBatch(true)}>{t("registerDelivery")}</Button>
+              <Button icon={<Plus className="size-4" />} onClick={() => setOpen(true)}>{t("newSample")}</Button>
+            </>
+          )
+        }
       />
       <Card>
         {error ? (
@@ -35,6 +44,7 @@ export function QueuePage() {
         )}
       </Card>
       <NewSampleSheet open={open} onOpenChange={setOpen} />
+      <BatchSampleSheet open={batch} onOpenChange={setBatch} onDone={reload} />
     </div>
   );
 }

@@ -12,7 +12,7 @@ export const ROLE_LABELS: Record<Role, L10n> = {
   admin: { en: "Admin", ar: "مسؤول النظام" },
   procurement: { en: "Procurement", ar: "المشتريات" },
   roasting: { en: "Roasting", ar: "التحميص" },
-  npd: { en: "NPD", ar: "تطوير المنتجات" },
+  npd: { en: "Committee", ar: "اللجنة" },
   warehouse: { en: "Warehouse", ar: "المستودع" },
   viewer: { en: "Viewer", ar: "مشاهد" },
 };
@@ -48,7 +48,9 @@ export interface StageDef {
   title: L10n;
   short: L10n;
   description: L10n;
-  /** Approve / reject decision (Roasting, NPD) or a single "complete" action. */
+  /** Shown instead of the owner role's name where the stage is displayed (e.g. "Sourcing"). */
+  ownerLabel?: L10n;
+  /** Approve / reject decision (Roasting, Committee) or a single "complete" action. */
   kind: "decision" | "action";
   actionLabel: L10n;
   /** Expected days in this stage before it is flagged overdue. */
@@ -68,38 +70,41 @@ export const STAGES: StageDef[] = [
     key: "registration",
     step: 1,
     owner: "procurement",
-    title: { en: "Sample registration", ar: "تسجيل العينة" },
-    short: { en: "Registration", ar: "التسجيل" },
+    ownerLabel: { en: "Sourcing", ar: "التوريد" },
+    title: { en: "Sample sourcing", ar: "توريد العينة" },
+    short: { en: "Sourcing", ar: "التوريد" },
     description: {
-      en: "Record the supplier and sample details, then send the sample to Roasting.",
-      ar: "سجّل بيانات المورد والعينة، ثم أرسل العينة إلى قسم التحميص.",
+      en: "Record the supplier's sample as it arrives, then send it to Roasting.",
+      ar: "سجّل عينة المورد عند استلامها، ثم أرسلها إلى التحميص.",
     },
     kind: "action",
     actionLabel: { en: "Submit to Roasting", ar: "إرسال إلى التحميص" },
     slaDays: 2,
     fields: [
-      { key: "origin", type: "text", required: true, label: { en: "Origin (country)", ar: "بلد المنشأ" } },
-      { key: "region", type: "text", label: { en: "Region", ar: "المنطقة" } },
-      { key: "producer", type: "text", label: { en: "Farm / producer", ar: "المزرعة / المنتج" } },
-      { key: "variety", type: "text", required: true, label: { en: "Variety", ar: "الصنف" } },
+      { key: "origin", type: "text", required: true, label: { en: "Origin (country)", ar: "بلد المنشأ" }, hint: { en: "e.g. Ethiopia", ar: "مثال: إثيوبيا" } },
+      { key: "region", type: "text", label: { en: "Region / farm", ar: "المنطقة / المزرعة" }, hint: { en: "e.g. Guji Hambela", ar: "مثال: جوجي هامبيلا" } },
+      { key: "lot_number", type: "text", label: { en: "Lot name / number", ar: "اسم / رقم الدفعة" }, hint: { en: "e.g. 26EGN1-49", ar: "مثال: 26EGN1-49" } },
       {
         key: "process",
         type: "select",
         required: true,
         label: { en: "Process", ar: "طريقة المعالجة" },
         options: [
-          opt("washed", "Washed", "مغسولة"),
           opt("natural", "Natural", "طبيعية"),
+          opt("washed", "Washed", "مغسولة"),
           opt("honey", "Honey", "عسلية"),
+          opt("pulped_natural", "Pulped natural", "طبيعية منزوعة اللب"),
           opt("anaerobic", "Anaerobic", "لاهوائية"),
+          opt("anaerobic_natural", "Anaerobic natural", "طبيعية لاهوائية"),
+          opt("infused", "Infused / co-fermented", "منكّهة / تخمير مشترك"),
+          opt("yeast_wine", "Yeast / wine fermentation", "تخمير بالخميرة / نبيذي"),
           opt("wet_hulled", "Wet hulled", "مقشورة رطبة"),
           opt("other", "Other", "أخرى"),
         ],
       },
-      { key: "grade", type: "text", label: { en: "Grade", ar: "الدرجة" }, hint: { en: "e.g. G1, AA, SHB", ar: "مثال: G1، AA، SHB" } },
-      { key: "crop_year", type: "text", label: { en: "Crop year", ar: "سنة المحصول" } },
-      { key: "lot_number", type: "text", label: { en: "Supplier lot number", ar: "رقم دفعة المورد" } },
-      { key: "altitude_m", type: "number", label: { en: "Altitude", ar: "الارتفاع" }, unit: "m", min: 0 },
+      { key: "infusion", type: "text", label: { en: "Infused with", ar: "منكّهة بـ" }, hint: { en: "e.g. strawberry", ar: "مثال: فراولة" } },
+      { key: "grade", type: "text", label: { en: "Grade", ar: "الدرجة" }, hint: { en: "e.g. G1, G2, Super", ar: "مثال: G1، G2، Super" } },
+      { key: "received_date", type: "date", required: true, label: { en: "Sample received on", ar: "تاريخ استلام العينة" } },
       {
         key: "sample_weight_g",
         type: "number",
@@ -109,10 +114,13 @@ export const STAGES: StageDef[] = [
         min: 300,
         hint: { en: "Min. 300 g (300–500 g)", ar: "300 غ كحد أدنى (300–500 غ)" },
       },
+      { key: "variety", type: "text", label: { en: "Variety", ar: "الصنف" }, hint: { en: "If known", ar: "إن وُجد" } },
+      { key: "producer", type: "text", label: { en: "Washing station / producer", ar: "محطة الغسيل / المنتج" } },
+      { key: "crop_year", type: "text", label: { en: "Crop year", ar: "سنة المحصول" } },
+      { key: "altitude_m", type: "number", label: { en: "Altitude", ar: "الارتفاع" }, unit: "m", min: 0 },
       { key: "available_qty_kg", type: "number", label: { en: "Available quantity", ar: "الكمية المتاحة" }, unit: "kg", min: 0 },
       { key: "indicative_price", type: "number", label: { en: "Indicative price / kg", ar: "السعر المبدئي / كغ" }, min: 0, step: 0.01 },
       { key: "currency", type: "select", label: { en: "Currency", ar: "العملة" }, options: CURRENCIES },
-      { key: "received_date", type: "date", required: true, label: { en: "Sample received on", ar: "تاريخ استلام العينة" } },
       { key: "notes", type: "textarea", wide: true, label: { en: "Notes", ar: "ملاحظات" } },
     ],
   },
@@ -160,50 +168,34 @@ export const STAGES: StageDef[] = [
     key: "npd",
     step: 3,
     owner: "npd",
-    title: { en: "NPD review", ar: "مراجعة تطوير المنتجات" },
-    short: { en: "NPD", ar: "تطوير المنتجات" },
+    title: { en: "Committee evaluation", ar: "تقييم اللجنة" },
+    short: { en: "Committee", ar: "اللجنة" },
     description: {
-      en: "Check the bean fits a product. Cupping is optional. Approve or reject.",
-      ar: "تأكد من ملاءمة البن للمنتج. التذوق اختياري. اعتمد أو ارفض.",
+      en: "The committee cups and scores the sample, then approves or rejects it.",
+      ar: "تتذوق اللجنة العينة وتقيّمها، ثم تعتمدها أو ترفضها.",
     },
     kind: "decision",
     actionLabel: { en: "Record decision", ar: "تسجيل القرار" },
     slaDays: 3,
     fields: [
-      { key: "target_product", type: "text", required: true, label: { en: "Target product / blend", ar: "المنتج / الخلطة المستهدفة" } },
+      { key: "cupping_date", type: "date", required: true, label: { en: "Evaluation date", ar: "تاريخ التقييم" } },
+      { key: "cupping_score", type: "number", required: true, label: { en: "Committee score", ar: "درجة اللجنة" }, min: 0, max: 100, step: 0.25, hint: { en: "0–100", ar: "0–100" } },
       {
         key: "intended_use",
         type: "select",
-        label: { en: "Intended use", ar: "الاستخدام المقترح" },
+        label: { en: "Approved for", ar: "معتمدة لـ" },
         options: [
           opt("single_origin", "Single origin", "محصول منفرد"),
           opt("blend", "Blend component", "مكوّن في خلطة"),
           opt("espresso", "Espresso", "إسبريسو"),
           opt("filter", "Filter", "قهوة مقطرة"),
+          opt("b2c", "B2C / retail", "البيع للمستهلك"),
           opt("cold_brew", "Cold brew", "قهوة باردة"),
           opt("other", "Other", "أخرى"),
         ],
       },
-      {
-        key: "product_fit",
-        type: "select",
-        required: true,
-        label: { en: "Product fit", ar: "مدى الملاءمة" },
-        options: [
-          opt("excellent", "Excellent", "ممتازة"),
-          opt("good", "Good", "جيدة"),
-          opt("fair", "Fair", "مقبولة"),
-          opt("poor", "Poor", "ضعيفة"),
-        ],
-      },
-      {
-        key: "cupping_done",
-        type: "select",
-        label: { en: "NPD cupping done?", ar: "هل أجرى القسم التذوق؟" },
-        options: [opt("yes", "Yes", "نعم"), opt("no", "No", "لا")],
-      },
-      { key: "cupping_date", type: "date", label: { en: "Cupping date", ar: "تاريخ التذوق" } },
-      { key: "cupping_score", type: "number", label: { en: "NPD cupping score", ar: "درجة التذوق" }, min: 0, max: 100, step: 0.25 },
+      { key: "panel", type: "text", label: { en: "Committee members", ar: "أعضاء اللجنة" } },
+      { key: "target_product", type: "text", label: { en: "Target product / blend", ar: "المنتج / الخلطة المستهدفة" } },
       { key: "sensory_notes", type: "textarea", wide: true, label: { en: "Sensory notes", ar: "الملاحظات الحسية" } },
       { key: "comments", type: "textarea", wide: true, label: { en: "Comments", ar: "تعليقات" } },
     ],
@@ -306,6 +298,11 @@ export const STAGES: StageDef[] = [
 ];
 
 export const STAGE_MAP = Object.fromEntries(STAGES.map((s) => [s.key, s])) as Record<StageKey, StageDef>;
+
+/** Who a stage belongs to, as shown in the interface (e.g. "Sourcing" for step 1). */
+export function stageOwnerLabel(def: StageDef): L10n {
+  return def.ownerLabel ?? ROLE_LABELS[def.owner];
+}
 
 export function isStageKey(v: string): v is StageKey {
   return (STAGE_KEYS as readonly string[]).includes(v);
